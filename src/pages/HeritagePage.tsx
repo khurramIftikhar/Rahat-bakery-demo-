@@ -45,14 +45,14 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
     HERITAGE_MILESTONES.find((m) => m.year === selectedYear) ?? HERITAGE_MILESTONES[0];
 
   return (
-    <div className="bg-[#FAF9F6]">
+    <div className="bg-[#FFFFFF]">
       {/* Breadcrumb */}
-      <div className="bg-[#F3F0EA] border-b border-[#E7E4DD]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center gap-3 text-xs text-[#635B52]">
+      <div className="bg-[#FFF8DF] border-b border-[#EFE3C2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center gap-3 text-xs text-[#5C5349]">
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="inline-flex items-center gap-1.5 font-medium text-[#1A1715] hover:text-[#9A6B2F] cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-medium text-[#1A1715] hover:text-[#9A5D00] cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Home</span>
@@ -67,16 +67,16 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A6B2F]">
+              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A5D00]">
                 St. John Building · Rahat Market, Lahore Cantt
               </p>
               <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1A1715] leading-[1.08] text-balance">
                 A family promise kept since 1950.
               </h1>
-              <p className="text-base text-[#635B52] leading-relaxed">
+              <p className="text-base text-[#5C5349] leading-relaxed">
                 After relocating from Makori to Lahore in 1947, {BRAND_CONTACT.founders} established Rahat Bakery in 1950 at St. John Building in Lahore Cantt—a landmark corner now celebrated across the city as Rahat Market.
               </p>
-              <p className="text-sm sm:text-base text-[#635B52] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#5C5349] leading-relaxed">
                 Registered under Pakistan&rsquo;s Trade Mark Act in 1977 and led today by CEO {BRAND_CONTACT.ceo}, Rahat Since 1950 serves more than 30,000 guests daily across 40+ domestic outlets in Punjab and KPK alongside international kitchens in Canada, the United States, and the UAE.
               </p>
             </div>
@@ -85,7 +85,7 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('menu')}
-                className="px-5 py-3 min-h-[44px] rounded-lg bg-[#213328] text-[#FAF9F6] text-sm font-semibold hover:bg-[#19271F] transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="px-5 py-3 min-h-[44px] rounded-lg bg-[#C4161C] text-[#FFFFFF] text-sm font-semibold hover:bg-[#9E1116] transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Order Heritage Menu</span>
                 <ArrowRight className="w-4 h-4" />
@@ -93,7 +93,7 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('outlets')}
-                className="px-5 py-3 min-h-[44px] rounded-lg border border-[#DCD6CA] bg-white text-[#1A1715] text-sm font-semibold hover:bg-[#F3F0EA] transition-colors cursor-pointer"
+                className="px-5 py-3 min-h-[44px] rounded-lg border border-[#E8D49E] bg-white text-[#1A1715] text-sm font-semibold hover:bg-[#FFF8DF] transition-colors cursor-pointer"
               >
                 Explore 40+ Outlets
               </button>
@@ -101,7 +101,7 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="h-full min-h-[300px] rounded-xl overflow-hidden border border-[#E7E4DD] bg-[#F3F0EA]">
+            <div className="h-full min-h-[300px] rounded-xl overflow-hidden border border-[#EFE3C2] bg-[#FFF8DF]">
               <img
                 src="/src/assets/images/biscuits_almond_rusk_1796817346687.jpg"
                 alt="Traditional Almond Biscuits, Nan Khatai, and Cake Rusk baked at Rahat Since 1950"
@@ -114,10 +114,10 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
       </section>
 
       {/* Interactive Timeline */}
-      <section className="py-14 bg-[#F3F0EA] border-t border-b border-[#E7E4DD]">
+      <section className="py-14 bg-[#FFF8DF] border-t border-b border-[#EFE3C2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl mb-8">
-            <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A6B2F] mb-1.5">
+            <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A5D00] mb-1.5">
               Interactive Chronicle
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1A1715]">
@@ -135,20 +135,20 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
                   onClick={() => setSelectedYear(milestone.year)}
                   className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#213328] border-[#213328] text-[#FAF9F6]'
-                      : 'bg-white border-[#E7E4DD] text-[#1A1715] hover:border-[#C9C2B6]'
+                      ? 'bg-[#C4161C] border-[#C4161C] text-[#FFFFFF]'
+                      : 'bg-white border-[#EFE3C2] text-[#1A1715] hover:border-[#D9B65B]'
                   }`}
                 >
                   <div
                     className={`font-display text-2xl font-bold tabular-nums ${
-                      active ? 'text-[#FAF9F6]' : 'text-[#9A6B2F]'
+                      active ? 'text-[#FFFFFF]' : 'text-[#9A5D00]'
                     }`}
                   >
                     {milestone.year}
                   </div>
                   <div
                     className={`mt-1 text-xs font-medium line-clamp-1 ${
-                      active ? 'text-[#FAF9F6]/85' : 'text-[#635B52]'
+                      active ? 'text-[#FFFFFF]/85' : 'text-[#5C5349]'
                     }`}
                   >
                     {milestone.title}
@@ -158,19 +158,19 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
             })}
           </div>
 
-          <div className="bg-white border border-[#E7E4DD] rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-white border border-[#EFE3C2] rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-3xl">
-              <div className="font-display text-3xl font-bold text-[#9A6B2F] tabular-nums">
+              <div className="font-display text-3xl font-bold text-[#9A5D00] tabular-nums">
                 {activeMilestone.year}
               </div>
               <h3 className="text-xl font-semibold text-[#1A1715]">
                 {activeMilestone.title}
               </h3>
-              <p className="text-sm sm:text-base text-[#635B52] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#5C5349] leading-relaxed">
                 {activeMilestone.summary}
               </p>
             </div>
-            <div className="text-xs text-[#635B52] shrink-0 border-t md:border-t-0 md:border-l border-[#E7E4DD] pt-4 md:pt-0 md:pl-6 space-y-1">
+            <div className="text-xs text-[#5C5349] shrink-0 border-t md:border-t-0 md:border-l border-[#EFE3C2] pt-4 md:pt-0 md:pl-6 space-y-1">
               <div className="font-semibold text-[#1A1715]">Leadership</div>
               <div>Founder: Muhammad Idrees Chaudhry</div>
               <div>CEO: {BRAND_CONTACT.ceo}</div>
@@ -182,7 +182,7 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
       {/* 4 Craftsmanship Pillars */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="max-w-2xl mb-10">
-          <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A6B2F] mb-1.5">
+          <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A5D00] mb-1.5">
             Kitchen Standards
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1A1715]">
@@ -194,9 +194,9 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
           {CRAFTSMANSHIP_PILLARS.map((pillar) => (
             <div
               key={pillar.title}
-              className="bg-white border border-[#E7E4DD] rounded-xl overflow-hidden flex flex-col sm:flex-row"
+              className="bg-white border border-[#EFE3C2] rounded-xl overflow-hidden flex flex-col sm:flex-row"
             >
-              <div className="sm:w-48 aspect-[4/3] sm:aspect-auto shrink-0 bg-[#F3F0EA] overflow-hidden">
+              <div className="sm:w-48 aspect-[4/3] sm:aspect-auto shrink-0 bg-[#FFF8DF] overflow-hidden">
                 <img
                   src={pillar.image}
                   alt={pillar.title}
@@ -206,13 +206,13 @@ export function HeritagePage({ onNavigate }: HeritagePageProps) {
                 />
               </div>
               <div className="p-6 flex flex-col justify-center space-y-2">
-                <div className="font-display text-lg font-bold text-[#9A6B2F] tabular-nums">
+                <div className="font-display text-lg font-bold text-[#9A5D00] tabular-nums">
                   {pillar.index}
                 </div>
                 <h3 className="text-lg font-semibold text-[#1A1715]">
                   {pillar.title}
                 </h3>
-                <p className="text-sm text-[#635B52] leading-relaxed">
+                <p className="text-sm text-[#5C5349] leading-relaxed">
                   {pillar.detail}
                 </p>
               </div>

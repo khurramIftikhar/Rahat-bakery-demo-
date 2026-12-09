@@ -112,14 +112,14 @@ export function CustomCakesPage({
   };
 
   return (
-    <div className="bg-[#FAF9F6]">
+    <div className="bg-[#FFFFFF]">
       {/* Breadcrumb Strip */}
-      <div className="bg-[#F3F0EA] border-b border-[#E7E4DD]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center gap-3 text-xs text-[#635B52]">
+      <div className="bg-[#FFF8DF] border-b border-[#EFE3C2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center gap-3 text-xs text-[#5C5349]">
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="inline-flex items-center gap-1.5 font-medium text-[#1A1715] hover:text-[#9A6B2F] cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-medium text-[#1A1715] hover:text-[#9A5D00] cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Home</span>
@@ -132,20 +132,20 @@ export function CustomCakesPage({
       {/* Main Custom Cake Studio */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="max-w-3xl mb-10">
-          <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A6B2F] mb-2">
+          <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A5D00] mb-2">
             Bespoke Patisserie Studio
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#1A1715] text-balance">
             Wedding, Nikkah &amp; Celebration Cake Configurator
           </h1>
-          <p className="mt-3 text-base text-[#635B52] leading-relaxed">
+          <p className="mt-3 text-base text-[#5C5349] leading-relaxed">
             Configure tier sizing, sponge &amp; cream pairings, and finishing glazes with live pricing. Add your custom cake directly to your bag or book a tasting consultation with our Lahore Cantt pastry desk.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Interactive Configurator */}
-          <div className="lg:col-span-7 bg-white border border-[#E7E4DD] rounded-xl p-6 sm:p-8 space-y-7">
+          <div className="lg:col-span-7 bg-white border border-[#EFE3C2] rounded-xl p-6 sm:p-8 space-y-7">
             {/* Step 1: Occasion */}
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-wider text-[#1A1715] mb-3">
@@ -159,8 +159,8 @@ export function CustomCakesPage({
                     onClick={() => setOccasion(occ)}
                     className={`p-3 rounded-lg border text-left text-sm font-medium transition-colors cursor-pointer ${
                       occasion === occ
-                        ? 'border-[#213328] bg-[#213328] text-[#FAF9F6]'
-                        : 'border-[#E7E4DD] bg-[#FAF9F6] text-[#1A1715] hover:border-[#C9C2B6]'
+                        ? 'border-[#C4161C] bg-[#C4161C] text-[#FFFFFF]'
+                        : 'border-[#EFE3C2] bg-[#FFFFFF] text-[#1A1715] hover:border-[#D9B65B]'
                     }`}
                   >
                     {occ}
@@ -184,15 +184,15 @@ export function CustomCakesPage({
                       onClick={() => setTierId(tier.id)}
                       className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                         active
-                          ? 'border-[#213328] bg-[#213328]/[0.05] text-[#1A1715]'
-                          : 'border-[#E7E4DD] bg-white text-[#635B52] hover:border-[#C9C2B6]'
+                          ? 'border-[#C4161C] bg-[#C4161C]/[0.05] text-[#1A1715]'
+                          : 'border-[#EFE3C2] bg-white text-[#5C5349] hover:border-[#D9B65B]'
                       }`}
                     >
                       <div>
                         <div className="text-sm font-semibold text-[#1A1715]">
                           {tier.label}
                         </div>
-                        <div className="text-xs text-[#635B52]">{tier.serves}</div>
+                        <div className="text-xs text-[#5C5349]">{tier.serves}</div>
                       </div>
                       <span className="text-sm font-semibold text-[#1A1715] tabular-nums">
                         {formatPKR(tier.price)}
@@ -218,14 +218,14 @@ export function CustomCakesPage({
                       onClick={() => setSpongeId(sponge.id)}
                       className={`w-full px-4 py-3 rounded-lg border text-sm flex items-center justify-between transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#213328] bg-[#213328]/[0.05] text-[#1A1715]'
-                          : 'border-[#E7E4DD] bg-white text-[#635B52] hover:border-[#C9C2B6]'
+                          ? 'border-[#C4161C] bg-[#C4161C]/[0.05] text-[#1A1715]'
+                          : 'border-[#EFE3C2] bg-white text-[#5C5349] hover:border-[#D9B65B]'
                       }`}
                     >
                       <span className="font-medium text-[#1A1715]">
                         {sponge.label}
                       </span>
-                      <span className="text-xs font-semibold tabular-nums text-[#635B52]">
+                      <span className="text-xs font-semibold tabular-nums text-[#5C5349]">
                         {sponge.extra === 0 ? 'Included' : `+${formatPKR(sponge.extra)}`}
                       </span>
                     </button>
@@ -249,14 +249,14 @@ export function CustomCakesPage({
                       onClick={() => setFinishId(finish.id)}
                       className={`w-full px-4 py-3 rounded-lg border text-sm flex items-center justify-between transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#213328] bg-[#213328]/[0.05] text-[#1A1715]'
-                          : 'border-[#E7E4DD] bg-white text-[#635B52] hover:border-[#C9C2B6]'
+                          ? 'border-[#C4161C] bg-[#C4161C]/[0.05] text-[#1A1715]'
+                          : 'border-[#EFE3C2] bg-white text-[#5C5349] hover:border-[#D9B65B]'
                       }`}
                     >
                       <span className="font-medium text-[#1A1715]">
                         {finish.label}
                       </span>
-                      <span className="text-xs font-semibold tabular-nums text-[#635B52]">
+                      <span className="text-xs font-semibold tabular-nums text-[#5C5349]">
                         {finish.extra === 0 ? 'Included' : `+${formatPKR(finish.extra)}`}
                       </span>
                     </button>
@@ -279,7 +279,7 @@ export function CustomCakesPage({
                   type="date"
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD6CA] bg-[#FAF9F6] text-sm text-[#1A1715]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D49E] bg-[#FFFFFF] text-sm text-[#1A1715]"
                 />
               </div>
               <div>
@@ -296,7 +296,7 @@ export function CustomCakesPage({
                   value={inscription}
                   onChange={(e) => setInscription(e.target.value)}
                   placeholder="e.g., Mubarak Ayesha & Hamza"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCD6CA] bg-[#FAF9F6] text-sm text-[#1A1715]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D49E] bg-[#FFFFFF] text-sm text-[#1A1715]"
                 />
               </div>
             </div>
@@ -304,8 +304,8 @@ export function CustomCakesPage({
 
           {/* Right Live Summary & Direct Order Module */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-            <div className="bg-white border border-[#E7E4DD] rounded-xl overflow-hidden">
-              <div className="aspect-[4/3] w-full bg-[#F3F0EA] overflow-hidden">
+            <div className="bg-white border border-[#EFE3C2] rounded-xl overflow-hidden">
+              <div className="aspect-[4/3] w-full bg-[#FFF8DF] overflow-hidden">
                 <img
                   src="/src/assets/images/items/honey_truffle_cake.jpg"
                   alt="Custom Celebration Cake Preview"
@@ -315,34 +315,34 @@ export function CustomCakesPage({
               </div>
               <div className="p-6 space-y-5">
                 <div>
-                  <div className="text-xs text-[#9A6B2F] font-semibold uppercase tracking-wider">
+                  <div className="text-xs text-[#9A5D00] font-semibold uppercase tracking-wider">
                     {occasion}
                   </div>
                   <h3 className="font-display text-2xl font-bold text-[#1A1715] mt-1">
                     {activeTier.label}
                   </h3>
-                  <p className="text-xs text-[#635B52] mt-1">
+                  <p className="text-xs text-[#5C5349] mt-1">
                     {activeTier.serves} · Minimum 24-hour advance preparation
                   </p>
                 </div>
 
-                <dl className="space-y-2 text-xs border-t border-b border-[#F0EDE6] py-4">
+                <dl className="space-y-2 text-xs border-t border-b border-[#FFF3C7] py-4">
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#635B52]">Sponge &amp; Cream</dt>
+                    <dt className="text-[#5C5349]">Sponge &amp; Cream</dt>
                     <dd className="font-medium text-[#1A1715] text-right">
                       {activeSponge.label}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[#635B52]">Exterior Glaze</dt>
+                    <dt className="text-[#5C5349]">Exterior Glaze</dt>
                     <dd className="font-medium text-[#1A1715] text-right">
                       {activeFinish.label}
                     </dd>
                   </div>
                   {inscription && (
                     <div className="flex justify-between gap-4">
-                      <dt className="text-[#635B52]">Inscription</dt>
-                      <dd className="font-medium text-[#9A6B2F] text-right italic">
+                      <dt className="text-[#5C5349]">Inscription</dt>
+                      <dd className="font-medium text-[#9A5D00] text-right italic">
                         &ldquo;{inscription}&rdquo;
                       </dd>
                     </div>
@@ -350,7 +350,7 @@ export function CustomCakesPage({
                 </dl>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-[#635B52]">
+                  <span className="text-sm font-medium text-[#5C5349]">
                     Estimated Cake Total
                   </span>
                   <span className="text-2xl font-bold text-[#1A1715] tabular-nums">
@@ -361,7 +361,7 @@ export function CustomCakesPage({
                 <button
                   type="button"
                   onClick={handleAddConfiguredCakeToBag}
-                  className="w-full py-3 px-5 min-h-[46px] rounded-lg bg-[#213328] text-[#FAF9F6] text-sm font-semibold hover:bg-[#19271F] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-5 min-h-[46px] rounded-lg bg-[#C4161C] text-[#FFFFFF] text-sm font-semibold hover:bg-[#9E1116] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Add Custom Cake to Order Bag</span>
@@ -370,14 +370,14 @@ export function CustomCakesPage({
             </div>
 
             {/* Optional Tasting / Consultation Request */}
-            <div className="bg-[#F3F0EA] border border-[#E7E4DD] rounded-xl p-6">
+            <div className="bg-[#FFF8DF] border border-[#EFE3C2] rounded-xl p-6">
               {inquiryCode ? (
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#213328]">
+                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#C4161C]">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Consultation Request Logged ({inquiryCode})</span>
                   </div>
-                  <p className="text-xs text-[#635B52]">
+                  <p className="text-xs text-[#5C5349]">
                     Our Lahore Cantt head pastry chef will reach out on {contactPhone} to confirm ribbon colors, delivery slot, and tasting samples.
                   </p>
                 </div>
@@ -393,11 +393,11 @@ export function CustomCakesPage({
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="+92 300 4383800"
                       aria-label="Phone number for chef callback"
-                      className="flex-1 px-3 py-2 rounded-lg border border-[#DCD6CA] bg-white text-xs text-[#1A1715]"
+                      className="flex-1 px-3 py-2 rounded-lg border border-[#E8D49E] bg-white text-xs text-[#1A1715]"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-lg border border-[#213328] bg-white text-xs font-semibold text-[#213328] hover:bg-[#FAF9F6] whitespace-nowrap cursor-pointer"
+                      className="px-4 py-2 rounded-lg border border-[#C4161C] bg-white text-xs font-semibold text-[#C4161C] hover:bg-[#FFFFFF] whitespace-nowrap cursor-pointer"
                     >
                       Book Callback
                     </button>
@@ -413,11 +413,11 @@ export function CustomCakesPage({
       </section>
 
       {/* Ready-to-Order Signature Cakes */}
-      <section className="py-14 bg-[#F3F0EA] border-t border-[#E7E4DD]">
+      <section className="py-14 bg-[#FFF8DF] border-t border-[#EFE3C2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A6B2F] mb-1">
+              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A5D00] mb-1">
                 Same-Day Dispatch
               </p>
               <h2 className="font-display text-3xl font-bold text-[#1A1715]">
@@ -427,7 +427,7 @@ export function CustomCakesPage({
             <button
               type="button"
               onClick={() => onNavigate('menu')}
-              className="text-sm font-semibold text-[#213328] hover:underline cursor-pointer"
+              className="text-sm font-semibold text-[#C4161C] hover:underline cursor-pointer"
             >
               Browse Full Bakery Catalog →
             </button>
@@ -437,7 +437,7 @@ export function CustomCakesPage({
             {readyCakes.map((cake) => (
               <div
                 key={cake.id}
-                className="group bg-white border border-[#E7E4DD] rounded-xl overflow-hidden flex flex-col"
+                className="group bg-white border border-[#EFE3C2] rounded-xl overflow-hidden flex flex-col"
               >
                 <button
                   type="button"
@@ -448,24 +448,24 @@ export function CustomCakesPage({
                 </button>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <div className="text-xs text-[#635B52] mb-1">
+                    <div className="text-xs text-[#5C5349] mb-1">
                       {cake.subCategory} · {cake.prepMinutes} min
                     </div>
                     <h3 className="text-base font-semibold text-[#1A1715]">
                       {cake.name}
                     </h3>
-                    <p className="mt-1 text-xs text-[#635B52] line-clamp-2">
+                    <p className="mt-1 text-xs text-[#5C5349] line-clamp-2">
                       {cake.description}
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-[#F0EDE6] flex items-center justify-between">
+                  <div className="pt-3 border-t border-[#FFF3C7] flex items-center justify-between">
                     <span className="text-sm font-bold text-[#1A1715] tabular-nums">
                       From {formatPKR(cake.variants[0].price)}
                     </span>
                     <button
                       type="button"
                       onClick={() => onCustomizeItem(cake)}
-                      className="px-3.5 py-2 rounded-lg bg-[#213328] text-[#FAF9F6] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#19271F] cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg bg-[#C4161C] text-[#FFFFFF] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#9E1116] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Select Size</span>

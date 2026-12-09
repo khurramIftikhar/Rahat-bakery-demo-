@@ -116,18 +116,18 @@ export function MenuSection({
   };
 
   return (
-    <section id="menu" className="py-14 sm:py-20 border-t border-[#E7E4DD] bg-[#FAF9F6]">
+    <section id="menu" className="py-14 sm:py-20 border-t border-[#EFE3C2] bg-[#FFFFFF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E7E4DD]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#EFE3C2]">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A6B2F] mb-2">
+            <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A5D00] mb-2">
               Online Ordering Catalog
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1A1715] text-balance">
               {activeCategoryMeta.label}
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#635B52]">
+            <p className="mt-2 text-sm sm:text-base text-[#5C5349]">
               {activeCategoryMeta.summary}
             </p>
           </div>
@@ -135,7 +135,7 @@ export function MenuSection({
           {/* Interactive Fulfillment & Branch Controls */}
           <div className="flex flex-wrap items-center gap-3">
             <div
-              className="inline-flex p-1 rounded-lg bg-[#F3F0EA] border border-[#E7E4DD]"
+              className="inline-flex p-1 rounded-lg bg-[#FFF8DF] border border-[#EFE3C2]"
               role="group"
               aria-label="Order fulfillment method"
             >
@@ -145,7 +145,7 @@ export function MenuSection({
                 className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   orderMode === 'delivery'
                     ? 'bg-white text-[#1A1715] shadow-xs'
-                    : 'text-[#635B52] hover:text-[#1A1715]'
+                    : 'text-[#5C5349] hover:text-[#1A1715]'
                 }`}
               >
                 Delivery ({selectedBranch.deliveryEta})
@@ -156,7 +156,7 @@ export function MenuSection({
                 className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   orderMode === 'pickup'
                     ? 'bg-white text-[#1A1715] shadow-xs'
-                    : 'text-[#635B52] hover:text-[#1A1715]'
+                    : 'text-[#5C5349] hover:text-[#1A1715]'
                 }`}
               >
                 Self Pickup
@@ -165,14 +165,14 @@ export function MenuSection({
 
             <div className="relative flex items-center">
               <MapPin
-                className="w-4 h-4 text-[#9A6B2F] absolute left-3 pointer-events-none"
+                className="w-4 h-4 text-[#9A5D00] absolute left-3 pointer-events-none"
                 aria-hidden="true"
               />
               <select
                 aria-label="Select Lahore kitchen branch"
                 value={selectedBranchId}
                 onChange={(e) => onSelectBranch(e.target.value)}
-                className="pl-9 pr-8 py-2.5 min-h-[40px] rounded-lg border border-[#DCD6CA] bg-white text-xs sm:text-sm font-medium text-[#1A1715] focus:outline-none focus:border-[#213328] cursor-pointer"
+                className="pl-9 pr-8 py-2.5 min-h-[40px] rounded-lg border border-[#E8D49E] bg-white text-xs sm:text-sm font-medium text-[#1A1715] focus:outline-none focus:border-[#C4161C] cursor-pointer"
               >
                 {BRANCHES.map((branch) => (
                   <option key={branch.id} value={branch.id}>
@@ -203,14 +203,14 @@ export function MenuSection({
                   onClick={() => onSelectCategory(cat.id)}
                   className={`px-4 py-2.5 min-h-[42px] rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
                     active
-                      ? 'bg-[#213328] text-[#FAF9F6] border-[#213328]'
-                      : 'bg-white text-[#635B52] border-[#E7E4DD] hover:border-[#C9C2B6] hover:text-[#1A1715]'
+                      ? 'bg-[#C4161C] text-[#FFFFFF] border-[#C4161C]'
+                      : 'bg-white text-[#5C5349] border-[#EFE3C2] hover:border-[#D9B65B] hover:text-[#1A1715]'
                   }`}
                 >
                   <span>{cat.shortLabel}</span>
                   <span
                     className={`ml-2 text-xs tabular-nums ${
-                      active ? 'text-[#FAF9F6]/75' : 'text-[#8E857B]'
+                      active ? 'text-[#FFFFFF]/75' : 'text-[#8E857B]'
                     }`}
                   >
                     {categoryCounts[cat.id]}
@@ -233,14 +233,14 @@ export function MenuSection({
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search cakes, almond biscuits, patties, gulab jamun..."
                 aria-label="Search menu items"
-                className="w-full pl-10 pr-10 py-2.5 min-h-[42px] rounded-lg border border-[#DCD6CA] bg-white text-sm text-[#1A1715] placeholder:text-[#8E857B] focus:outline-none focus:border-[#213328]"
+                className="w-full pl-10 pr-10 py-2.5 min-h-[42px] rounded-lg border border-[#E8D49E] bg-white text-sm text-[#1A1715] placeholder:text-[#8E857B] focus:outline-none focus:border-[#C4161C]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#635B52] hover:text-[#1A1715] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5C5349] hover:text-[#1A1715] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -249,11 +249,11 @@ export function MenuSection({
 
             <div className="flex flex-wrap items-center gap-2">
               <div
-                className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F3F0EA] border border-[#E7E4DD]"
+                className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#FFF8DF] border border-[#EFE3C2]"
                 role="group"
                 aria-label="Filter by taste profile"
               >
-                <span className="px-2 text-[#635B52] hidden sm:inline-flex items-center">
+                <span className="px-2 text-[#5C5349] hidden sm:inline-flex items-center">
                   <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 {(
@@ -271,7 +271,7 @@ export function MenuSection({
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       tasteFilter === option.id
                         ? 'bg-white text-[#1A1715] shadow-xs'
-                        : 'text-[#635B52] hover:text-[#1A1715]'
+                        : 'text-[#5C5349] hover:text-[#1A1715]'
                     }`}
                   >
                     {option.label}
@@ -281,14 +281,14 @@ export function MenuSection({
 
               <div className="relative flex items-center">
                 <ArrowUpDown
-                  className="w-3.5 h-3.5 text-[#635B52] absolute left-3 pointer-events-none"
+                  className="w-3.5 h-3.5 text-[#5C5349] absolute left-3 pointer-events-none"
                   aria-hidden="true"
                 />
                 <select
                   aria-label="Sort menu items"
                   value={sortOrder}
                   onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-                  className="pl-8 pr-7 py-2 min-h-[40px] rounded-lg border border-[#DCD6CA] bg-white text-xs font-medium text-[#1A1715] focus:outline-none focus:border-[#213328] cursor-pointer"
+                  className="pl-8 pr-7 py-2 min-h-[40px] rounded-lg border border-[#E8D49E] bg-white text-xs font-medium text-[#1A1715] focus:outline-none focus:border-[#C4161C] cursor-pointer"
                 >
                   <option value="featured">Featured Order</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -302,13 +302,13 @@ export function MenuSection({
                 onClick={onToggleSavedOnly}
                 className={`px-3.5 py-2 min-h-[40px] rounded-lg border text-xs font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showSavedOnly
-                    ? 'bg-[#213328] text-[#FAF9F6] border-[#213328]'
-                    : 'bg-white text-[#1A1715] border-[#DCD6CA] hover:bg-[#F3F0EA]'
+                    ? 'bg-[#C4161C] text-[#FFFFFF] border-[#C4161C]'
+                    : 'bg-white text-[#1A1715] border-[#E8D49E] hover:bg-[#FFF8DF]'
                 }`}
               >
                 <Heart
                   className={`w-3.5 h-3.5 ${
-                    showSavedOnly ? 'fill-[#FAF9F6]' : 'text-[#9A6B2F]'
+                    showSavedOnly ? 'fill-[#FFFFFF]' : 'text-[#9A5D00]'
                   }`}
                 />
                 <span>Saved</span>
@@ -319,7 +319,7 @@ export function MenuSection({
         </div>
 
         {/* Results Count */}
-        <div className="flex items-center justify-between text-xs text-[#635B52] mb-6">
+        <div className="flex items-center justify-between text-xs text-[#5C5349] mb-6">
           <span className="tabular-nums">
             Showing {filteredItems.length} of {MENU_ITEMS.length} menu selections
           </span>
@@ -331,7 +331,7 @@ export function MenuSection({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="font-medium text-[#9A6B2F] hover:underline cursor-pointer"
+              className="font-medium text-[#9A5D00] hover:underline cursor-pointer"
             >
               Reset filters
             </button>
@@ -340,17 +340,17 @@ export function MenuSection({
 
         {/* 3-Column Product Grid */}
         {filteredItems.length === 0 ? (
-          <div className="py-16 px-6 rounded-xl border border-[#E7E4DD] bg-white text-center max-w-lg mx-auto">
+          <div className="py-16 px-6 rounded-xl border border-[#EFE3C2] bg-white text-center max-w-lg mx-auto">
             <h3 className="font-display text-2xl font-bold text-[#1A1715]">
               No matching bakes or dishes
             </h3>
-            <p className="mt-2 text-sm text-[#635B52]">
+            <p className="mt-2 text-sm text-[#5C5349]">
               Try clearing your search term or switching back to the full Rahat Since 1950 kitchen catalog.
             </p>
             <button
               type="button"
               onClick={resetAllFilters}
-              className="mt-5 px-5 py-2.5 rounded-lg bg-[#213328] text-[#FAF9F6] text-sm font-medium hover:bg-[#19271F] transition-colors cursor-pointer"
+              className="mt-5 px-5 py-2.5 rounded-lg bg-[#C4161C] text-[#FFFFFF] text-sm font-medium hover:bg-[#9E1116] transition-colors cursor-pointer"
             >
               Show Full Menu
             </button>
@@ -367,14 +367,14 @@ export function MenuSection({
               return (
                 <article
                   key={item.id}
-                  className="group bg-white border border-[#E7E4DD] rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                  className="group bg-white border border-[#EFE3C2] rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   {/* Visual Top (consistent 4:3 photography) */}
                   <div className="relative">
                     <button
                       type="button"
                       onClick={() => onCustomizeItem(item, activeVariant.id)}
-                      className="block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#213328]"
+                      className="block w-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4161C]"
                       aria-label={`Inspect and customize ${item.name}`}
                     >
                       <DishVisual item={item} />
@@ -388,11 +388,11 @@ export function MenuSection({
                           ? `Remove ${item.name} from saved favourites`
                           : `Save ${item.name} to favourites`
                       }
-                      className="absolute top-3 right-3 w-9 h-9 rounded-lg bg-[#FAF9F6]/90 border border-[#E7E4DD] flex items-center justify-center text-[#635B52] hover:text-[#1A1715] transition-colors cursor-pointer"
+                      className="absolute top-3 right-3 w-9 h-9 rounded-lg bg-[#FFFFFF]/90 border border-[#EFE3C2] flex items-center justify-center text-[#5C5349] hover:text-[#1A1715] transition-colors cursor-pointer"
                     >
                       <Heart
                         className={`w-4 h-4 ${
-                          isFav ? 'fill-[#9A6B2F] text-[#9A6B2F]' : ''
+                          isFav ? 'fill-[#9A5D00] text-[#9A5D00]' : ''
                         }`}
                       />
                     </button>
@@ -402,7 +402,7 @@ export function MenuSection({
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div>
                       {/* Quiet 1-line unboxed metadata */}
-                      <div className="flex items-center gap-1.5 text-xs text-[#635B52] mb-1.5 truncate">
+                      <div className="flex items-center gap-1.5 text-xs text-[#5C5349] mb-1.5 truncate">
                         <span className="uppercase tracking-[0.06em] font-medium">
                           {item.subCategory}
                         </span>
@@ -411,7 +411,7 @@ export function MenuSection({
                         {item.savingsBadge ? (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="text-[#9A6B2F] font-semibold">
+                            <span className="text-[#9A5D00] font-semibold">
                               {item.savingsBadge}
                             </span>
                           </>
@@ -419,7 +419,7 @@ export function MenuSection({
                           item.isSignature && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="text-[#9A6B2F] font-medium">Signature</span>
+                              <span className="text-[#9A5D00] font-medium">Signature</span>
                             </>
                           )
                         )}
@@ -429,20 +429,20 @@ export function MenuSection({
                         <button
                           type="button"
                           onClick={() => onCustomizeItem(item, activeVariant.id)}
-                          className="text-left hover:text-[#9A6B2F] transition-colors cursor-pointer"
+                          className="text-left hover:text-[#9A5D00] transition-colors cursor-pointer"
                         >
                           {item.name}
                         </button>
                       </h3>
 
-                      <p className="mt-1.5 text-sm text-[#635B52] line-clamp-2 leading-relaxed">
+                      <p className="mt-1.5 text-sm text-[#5C5349] line-clamp-2 leading-relaxed">
                         {item.description}
                       </p>
 
                       {/* Inline Quick Variant Selector */}
                       {item.variants.length > 1 && (
                         <div
-                          className="mt-3.5 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F3F0EA] border border-[#E7E4DD]"
+                          className="mt-3.5 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#FFF8DF] border border-[#EFE3C2]"
                           role="group"
                           aria-label={`Size options for ${item.name}`}
                         >
@@ -461,7 +461,7 @@ export function MenuSection({
                                 className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                   selected
                                     ? 'bg-white text-[#1A1715] shadow-xs'
-                                    : 'text-[#635B52] hover:text-[#1A1715]'
+                                    : 'text-[#5C5349] hover:text-[#1A1715]'
                                 }`}
                               >
                                 {v.label}
@@ -473,12 +473,12 @@ export function MenuSection({
                     </div>
 
                     {/* Price Baseline & Actions */}
-                    <div className="pt-3.5 border-t border-[#F0EDE6] flex items-center justify-between gap-3">
+                    <div className="pt-3.5 border-t border-[#FFF3C7] flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <div className="text-base font-bold text-[#1A1715] tabular-nums">
                           {formatPKR(activeVariant.price)}
                         </div>
-                        <div className="text-xs text-[#635B52] truncate">
+                        <div className="text-xs text-[#5C5349] truncate">
                           {activeVariant.label}
                           {activeVariant.note ? ` · ${activeVariant.note}` : ''}
                         </div>
@@ -488,14 +488,14 @@ export function MenuSection({
                         <button
                           type="button"
                           onClick={() => onCustomizeItem(item, activeVariant.id)}
-                          className="px-3 py-2 min-h-[40px] rounded-lg border border-[#DCD6CA] bg-[#FAF9F6] text-xs font-semibold text-[#1A1715] hover:bg-[#F3F0EA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="px-3 py-2 min-h-[40px] rounded-lg border border-[#E8D49E] bg-[#FFFFFF] text-xs font-semibold text-[#1A1715] hover:bg-[#FFF8DF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           Options
                         </button>
                         <button
                           type="button"
                           onClick={() => onQuickAdd(item, activeVariant)}
-                          className="px-3.5 py-2 min-h-[40px] rounded-lg bg-[#213328] text-[#FAF9F6] text-xs font-semibold hover:bg-[#19271F] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                          className="px-3.5 py-2 min-h-[40px] rounded-lg bg-[#C4161C] text-[#FFFFFF] text-xs font-semibold hover:bg-[#9E1116] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>

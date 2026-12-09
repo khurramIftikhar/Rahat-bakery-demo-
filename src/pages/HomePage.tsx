@@ -71,162 +71,172 @@ export function HomePage({
   const featuredTeaBox = MENU_ITEMS.find((i) => i.id === 'cantt-celebration-box');
 
   return (
-    <div>
-      {/* 1. Editorial Storefront Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between py-2">
-            <div className="space-y-5">
-              <div className="flex items-center gap-2 text-xs text-[#635B52] font-medium">
-                <span className="text-[#9A6B2F] font-semibold">Lahore Cantt</span>
-                <span aria-hidden="true">·</span>
-                <span>Established 1950</span>
-                <span aria-hidden="true">·</span>
-                <span>40+ Outlets Worldwide</span>
-              </div>
-
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#1A1715] leading-[1.06] text-balance">
-                Seven decades of Lahore&rsquo;s finest bakes, mithai, and savouries.
-              </h1>
-
-              <p className="text-base text-[#635B52] leading-relaxed max-w-lg">
-                From St. John Building in Rahat Market to kitchens across Punjab, KPK, North America, and the UAE—crafted fresh daily with honest butter, desi ghee, and Belgian cocoa.
-              </p>
-            </div>
-
-            <div className="pt-8 space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('menu')}
-                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#213328] text-[#FAF9F6] text-sm font-semibold hover:bg-[#19271F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>Order Online Menu</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('cakes')}
-                  className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] rounded-lg border border-[#DCD6CA] bg-white text-[#1A1715] text-sm font-semibold hover:bg-[#F3F0EA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>Design Custom Cake</span>
-                </button>
-              </div>
-
-              <div className="pt-4 border-t border-[#E7E4DD] flex items-center justify-between gap-4 text-xs text-[#635B52]">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('outlets')}
-                  className="inline-flex items-center gap-1.5 hover:text-[#1A1715] cursor-pointer"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#9A6B2F]" aria-hidden="true" />
-                  <span>
-                    Active Kitchen: <strong className="text-[#1A1715]">{activeBranch.area}</strong>
-                  </span>
-                </button>
-                <span className="inline-flex items-center gap-1.5 tabular-nums">
-                  <Clock className="w-3.5 h-3.5 text-[#9A6B2F]" aria-hidden="true" />
-                  <span>{activeBranch.deliveryEta}</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Hero Photography */}
-          <div className="lg:col-span-7">
-            <div className="relative w-full h-full min-h-[280px] sm:min-h-[380px] lg:min-h-[460px] rounded-xl overflow-hidden border border-[#E7E4DD] bg-[#F3F0EA]">
-              {!heroImgError ? (
-                <img
-                  src={HERO_IMAGE}
-                  alt="Rahat Since 1950 bakery table spread with Belgian chocolate cake, golden chicken puff patties, and pistachio barfi"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgError(true)}
-                  className="w-full h-full lg:h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-10 text-center">
-                  <span className="font-display text-3xl font-bold text-[#1A1715]">
-                    Rahat Since 1950
-                  </span>
+    <div className="bg-white">
+      {/* 1. Editorial Storefront Hero (Sunlit Saffron-Yellow & Crisp White with Rahat Red Accents) */}
+      <section className="bg-gradient-to-b from-[#FFF6D6] via-[#FFFDF5] to-white border-b border-[#EFE3C2]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-between py-2">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 text-xs text-[#5C5349] font-medium">
+                  <span className="text-[#C4161C] font-semibold">Lahore Cantt</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Established 1950</span>
+                  <span aria-hidden="true">·</span>
+                  <span>40+ Outlets Worldwide</span>
                 </div>
-              )}
 
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 sm:p-6 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs tracking-[0.1em] uppercase text-[#FAF9F6]/80 font-medium">
-                    Morning &amp; Evening Oven Batches
-                  </p>
-                  <p className="font-display text-xl sm:text-2xl font-semibold text-white mt-0.5">
-                    Belgian Ganache, Puff Patties &amp; Pista Barfi
-                  </p>
-                </div>
-                {activeOrder ? (
+                {/* Signature Rahat Tagline Label in High-Contrast Editorial Display Font */}
+                <h1 className="font-display text-5xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.03] text-balance">
+                  <span className="block text-[#C4161C]">Kuch Meetha,</span>
+                  <span className="block italic text-[#9A5D00] underline decoration-[#F5B700] decoration-4 underline-offset-8 mt-1">
+                    Kuch Namkeen
+                  </span>
+                </h1>
+
+                <p className="font-display text-2xl sm:text-[26px] font-semibold text-[#1A1715] leading-snug pt-2 max-w-lg text-balance">
+                  Seven decades of Lahore&rsquo;s finest bakes, mithai, and savouries.
+                </p>
+
+                <p className="text-sm sm:text-base text-[#5C5349] leading-relaxed max-w-lg">
+                  From St. John Building in Rahat Market to kitchens across Punjab, KPK, North America, and the UAE—crafted fresh daily with honest butter, desi ghee, and Belgian cocoa.
+                </p>
+              </div>
+
+              <div className="pt-8 space-y-5">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    onClick={onOpenBag}
-                    className="px-4 py-2 rounded-lg bg-[#FAF9F6] text-[#1A1715] text-xs font-semibold hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    onClick={() => onNavigate('menu')}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-lg bg-[#C4161C] text-white text-sm font-semibold hover:bg-[#9E1116] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    Track Order #{activeOrder.orderNumber}
+                    <span>Order Online Menu</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('cakes')}
+                    className="inline-flex items-center gap-2 px-5 py-3 min-h-[46px] rounded-lg border border-[#E6C256] bg-[#FFF8DC] text-[#1A1715] text-sm font-semibold hover:bg-[#FCEFB8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>Design Custom Cake</span>
+                  </button>
+                </div>
+
+                <div className="pt-4 border-t border-[#EFE3C2] flex items-center justify-between gap-4 text-xs text-[#5C5349]">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('outlets')}
+                    className="inline-flex items-center gap-1.5 hover:text-[#C4161C] cursor-pointer"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#C4161C]" aria-hidden="true" />
+                    <span>
+                      Active Kitchen: <strong className="text-[#1A1715]">{activeBranch.area}</strong>
+                    </span>
+                  </button>
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
+                    <Clock className="w-3.5 h-3.5 text-[#A86800]" aria-hidden="true" />
+                    <span>{activeBranch.deliveryEta}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Hero Photography */}
+            <div className="lg:col-span-7">
+              <div className="relative w-full h-full min-h-[280px] sm:min-h-[380px] lg:min-h-[480px] rounded-xl overflow-hidden border border-[#EBD89B] bg-[#FFF8E1]">
+                {!heroImgError ? (
+                  <img
+                    src={HERO_IMAGE}
+                    alt="Rahat Since 1950 bakery table spread with Belgian chocolate cake, golden chicken puff patties, and pistachio barfi"
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgError(true)}
+                    className="w-full h-full lg:h-full object-cover"
+                  />
                 ) : (
-                  featuredTeaBox && (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-10 text-center">
+                    <span className="font-display text-3xl font-bold text-[#C4161C]">
+                      Rahat Since 1950
+                    </span>
+                  </div>
+                )}
+
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 sm:p-6 flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="text-xs tracking-[0.1em] uppercase text-[#FDE047] font-medium">
+                      Morning &amp; Evening Oven Batches
+                    </p>
+                    <p className="font-display text-xl sm:text-2xl font-semibold text-white mt-0.5">
+                      Belgian Ganache, Puff Patties &amp; Pista Barfi
+                    </p>
+                  </div>
+                  {activeOrder ? (
                     <button
                       type="button"
-                      onClick={() => onCustomizeItem(featuredTeaBox)}
-                      className="px-4 py-2 rounded-lg bg-[#FAF9F6] text-[#1A1715] text-xs font-semibold hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      onClick={onOpenBag}
+                      className="px-4 py-2 rounded-lg bg-[#F5B700] text-[#1A1715] text-xs font-semibold hover:bg-[#E0A700] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
-                      Cantt Family Box · Save Rs. 280
+                      Track Order #{activeOrder.orderNumber}
                     </button>
-                  )
-                )}
+                  ) : (
+                    featuredTeaBox && (
+                      <button
+                        type="button"
+                        onClick={() => onCustomizeItem(featuredTeaBox)}
+                        className="px-4 py-2 rounded-lg bg-[#F5B700] text-[#1A1715] text-xs font-semibold hover:bg-[#E0A700] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        Cantt Family Box · Save Rs. 280
+                      </button>
+                    )
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* 4-Column Proof Strip */}
-        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 border border-[#E7E4DD] rounded-xl bg-white p-5 sm:p-6">
-          <div className="space-y-1">
-            <div className="font-display text-2xl font-bold text-[#1A1715] tabular-nums">
-              Est. 1950
+          {/* 4-Column Proof Strip in Warm Butter Yellow & Crimson Accents */}
+          <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 border border-[#EDD78E] rounded-xl bg-[#FFF7D6] p-5 sm:p-6">
+            <div className="space-y-1">
+              <div className="font-display text-2xl font-bold text-[#C4161C] tabular-nums">
+                Est. 1950
+              </div>
+              <p className="text-xs text-[#4F473E]">
+                Founded at St. John Building, Rahat Market, Lahore Cantt
+              </p>
             </div>
-            <p className="text-xs text-[#635B52]">
-              Founded at St. John Building, Rahat Market, Lahore Cantt
-            </p>
-          </div>
-          <div className="space-y-1">
-            <div className="font-display text-2xl font-bold text-[#1A1715] tabular-nums">
-              40+ Outlets
+            <div className="space-y-1">
+              <div className="font-display text-2xl font-bold text-[#C4161C] tabular-nums">
+                40+ Outlets
+              </div>
+              <p className="text-xs text-[#4F473E]">
+                Serving Punjab, KPK, Canada, the USA, and the UAE
+              </p>
             </div>
-            <p className="text-xs text-[#635B52]">
-              Serving Punjab, KPK, Canada, the USA, and the UAE
-            </p>
-          </div>
-          <div className="space-y-1">
-            <div className="font-display text-2xl font-bold text-[#1A1715] tabular-nums">
-              30,000+ Daily
+            <div className="space-y-1">
+              <div className="font-display text-2xl font-bold text-[#C4161C] tabular-nums">
+                30,000+ Daily
+              </div>
+              <p className="text-xs text-[#4F473E]">
+                Guests served fresh bakes, mithai, and hot savouries every day
+              </p>
             </div>
-            <p className="text-xs text-[#635B52]">
-              Guests served fresh bakes, mithai, and hot savouries every day
-            </p>
-          </div>
-          <div className="space-y-1">
-            <div className="font-display text-2xl font-bold text-[#1A1715] tabular-nums">
-              7 Counters
+            <div className="space-y-1">
+              <div className="font-display text-2xl font-bold text-[#C4161C] tabular-nums">
+                7 Counters
+              </div>
+              <p className="text-xs text-[#4F473E]">
+                Cakes, biscuits, mithai, puff patties, fast food &amp; gift boxes
+              </p>
             </div>
-            <p className="text-xs text-[#635B52]">
-              Cakes, biscuits, mithai, puff patties, fast food &amp; gift boxes
-            </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Signature Collections (Links to /menu) */}
-      <section className="py-14 sm:py-16 bg-[#F3F0EA] border-t border-[#E7E4DD]">
+      {/* 2. Signature Collections (Crisp White Cards on Soft Sunlit Yellow Band) */}
+      <section className="py-14 sm:py-16 bg-[#FFF9E6] border-b border-[#EFE3C2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-medium tracking-[0.12em] uppercase text-[#9A6B2F] mb-1.5">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#C4161C] mb-1.5">
                 Explore Counters
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#1A1715]">
@@ -236,9 +246,9 @@ export function HomePage({
             <button
               type="button"
               onClick={() => onNavigate('menu')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#213328] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C4161C] hover:underline cursor-pointer"
             >
-              <span>View All 29 Menu Items</span>
+              <span>View All {MENU_ITEMS.length} Menu Items</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -249,9 +259,9 @@ export function HomePage({
                 key={spot.title}
                 type="button"
                 onClick={() => onJumpToCategory(spot.category)}
-                className="group text-left bg-white border border-[#E7E4DD] rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex flex-col cursor-pointer"
+                className="group text-left bg-white border border-[#EFE3C2] rounded-xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#E5B842] flex flex-col cursor-pointer"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#E7E0D3]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFF5D6]">
                   <img
                     src={spot.image}
                     alt={spot.title}
@@ -262,17 +272,17 @@ export function HomePage({
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <div className="text-xs text-[#9A6B2F] font-semibold tabular-nums mb-1">
+                    <div className="text-xs text-[#9A5D00] font-semibold tabular-nums mb-1">
                       {spot.priceNote}
                     </div>
-                    <h3 className="text-base font-semibold text-[#1A1715] group-hover:text-[#9A6B2F] transition-colors">
+                    <h3 className="text-base font-semibold text-[#1A1715] group-hover:text-[#C4161C] transition-colors">
                       {spot.title}
                     </h3>
-                    <p className="mt-1 text-xs text-[#635B52] leading-relaxed">
+                    <p className="mt-1 text-xs text-[#5C5349] leading-relaxed">
                       {spot.subtitle}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#213328]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C4161C]">
                     <span>Order Counter</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
@@ -283,12 +293,12 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 3. Dedicated Pages Directory Strip (Custom Cakes, Heritage, Global Outlets) */}
-      <section className="py-14 sm:py-20 bg-[#FAF9F6] border-t border-[#E7E4DD]">
+      {/* 3. Dedicated Pages Directory Strip (Crisp White Canvas with Subtle Yellow & Crimson Accents) */}
+      <section className="py-14 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Custom Cakes Teaser */}
-          <div className="bg-white border border-[#E7E4DD] rounded-xl overflow-hidden flex flex-col">
-            <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3F0EA]">
+          <div className="bg-white border border-[#EFE3C2] rounded-xl overflow-hidden flex flex-col">
+            <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFF8DF]">
               <img
                 src="/src/assets/images/cake_belgian_chocolate_1796817345138.jpg"
                 alt="Custom Wedding and Celebration Cakes at Rahat Since 1950"
@@ -299,20 +309,20 @@ export function HomePage({
             </div>
             <div className="p-6 flex-1 flex flex-col justify-between gap-4">
               <div>
-                <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#9A6B2F] mb-1.5">
+                <p className="text-xs font-semibold tracking-[0.1em] uppercase text-[#9A5D00] mb-1.5">
                   Wedding &amp; Milestone Atelier
                 </p>
                 <h2 className="font-display text-2xl font-bold text-[#1A1715]">
                   Custom &amp; Tiered Celebration Cakes
                 </h2>
-                <p className="mt-2 text-sm text-[#635B52] leading-relaxed">
+                <p className="mt-2 text-sm text-[#5C5349] leading-relaxed">
                   Configure multi-tier wedding, Nikkah, birthday, and corporate cakes with live pricing, sponge pairings, and ribbon inscriptions.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('cakes')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#213328] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#C4161C] hover:underline cursor-pointer"
               >
                 <span>Open Cake Configurator</span>
                 <ArrowRight className="w-4 h-4" />
@@ -321,8 +331,8 @@ export function HomePage({
           </div>
 
           {/* Heritage Story Teaser */}
-          <div className="bg-white border border-[#E7E4DD] rounded-xl overflow-hidden flex flex-col">
-            <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3F0EA]">
+          <div className="bg-white border border-[#EFE3C2] rounded-xl overflow-hidden flex flex-col">
+            <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFF8DF]">
               <img
                 src="/src/assets/images/items/marble_tea_cake.jpg"
                 alt="Traditional Lahore bakery heritage since 1950"
@@ -333,20 +343,20 @@ export function HomePage({
             </div>
             <div className="p-6 flex-1 flex flex-col justify-between gap-4">
               <div>
-                <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#9A6B2F] mb-1.5">
+                <p className="text-xs font-semibold tracking-[0.1em] uppercase text-[#9A5D00] mb-1.5">
                   Since 1950 · Rahat Market
                 </p>
                 <h2 className="font-display text-2xl font-bold text-[#1A1715]">
                   From Makori to Lahore Cantt
                 </h2>
-                <p className="mt-2 text-sm text-[#635B52] leading-relaxed">
+                <p className="mt-2 text-sm text-[#5C5349] leading-relaxed">
                   Read the founding chronicle of Muhammad Idrees Chaudhry and brothers, the 1977 trademark milestone, and three generations of baking craft.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('heritage')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#213328] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#C4161C] hover:underline cursor-pointer"
               >
                 <span>Read Our Story</span>
                 <ArrowRight className="w-4 h-4" />
@@ -355,8 +365,8 @@ export function HomePage({
           </div>
 
           {/* Global Outlets & Franchise Teaser */}
-          <div className="bg-white border border-[#E7E4DD] rounded-xl overflow-hidden flex flex-col">
-            <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3F0EA]">
+          <div className="bg-white border border-[#EFE3C2] rounded-xl overflow-hidden flex flex-col">
+            <div className="aspect-[4/3] w-full overflow-hidden bg-[#FFF8DF]">
               <img
                 src="/src/assets/images/mithai_heritage_box_1796817345983.jpg"
                 alt="Rahat Since 1950 outlets across Pakistan, Canada, USA, and UAE"
@@ -367,21 +377,21 @@ export function HomePage({
             </div>
             <div className="p-6 flex-1 flex flex-col justify-between gap-4">
               <div>
-                <p className="text-xs font-medium tracking-[0.1em] uppercase text-[#9A6B2F] mb-1.5 inline-flex items-center gap-1.5">
+                <p className="text-xs font-semibold tracking-[0.1em] uppercase text-[#9A5D00] mb-1.5 inline-flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Pakistan · Canada · USA · UAE</span>
                 </p>
                 <h2 className="font-display text-2xl font-bold text-[#1A1715]">
                   Store Locator &amp; Franchising
                 </h2>
-                <p className="mt-2 text-sm text-[#635B52] leading-relaxed">
+                <p className="mt-2 text-sm text-[#5C5349] leading-relaxed">
                   Find Lahore, Punjab, KPK, Toronto, and Dubai branches, connect with our Cantt head office, or submit a franchise inquiry.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('outlets')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#213328] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#C4161C] hover:underline cursor-pointer"
               >
                 <span>Explore Outlets &amp; Franchise</span>
                 <ArrowRight className="w-4 h-4" />

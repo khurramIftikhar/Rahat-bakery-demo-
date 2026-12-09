@@ -11,7 +11,7 @@ export function DishVisual({ item, className = '' }: DishVisualProps) {
 
   if (!imgFailed) {
     return (
-      <div className={`relative w-full aspect-[4/3] overflow-hidden bg-[#F3F0EA] ${className}`}>
+      <div className={`relative w-full aspect-[4/3] overflow-hidden bg-[#FFF8DF] ${className}`}>
         <img
           src={item.image}
           alt={item.name}
@@ -26,12 +26,12 @@ export function DishVisual({ item, className = '' }: DishVisualProps) {
 
   return (
     <div
-      className={`relative w-full aspect-[4/3] overflow-hidden bg-[#F3F0EA] flex flex-col items-center justify-center p-6 border-b border-[#E7E4DD] text-center ${className}`}
+      className={`relative w-full aspect-[4/3] overflow-hidden bg-[#FFF8DF] flex flex-col items-center justify-center p-6 border-b border-[#EFE3C2] text-center ${className}`}
     >
       <span className="font-display text-xl font-bold text-[#1A1715]">
         {item.name}
       </span>
-      <span className="mt-1.5 text-[11px] tracking-[0.12em] uppercase text-[#635B52] font-medium">
+      <span className="mt-1.5 text-[11px] tracking-[0.12em] uppercase text-[#5C5349] font-medium">
         {item.subCategory}
       </span>
     </div>

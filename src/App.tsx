@@ -239,7 +239,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1A1715]">
+    <div id="top" className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1A1715]">
       <TopBar
         currentPage={currentPage}
         onNavigate={navigateTo}
@@ -307,14 +307,14 @@ export default function App() {
       </main>
 
       {/* Multi-Page Heritage Footer */}
-      <footer className="bg-[#FAF9F6] border-t border-[#E7E4DD] py-12">
+      <footer className="bg-[#FFF8DF] border-t-2 border-[#F5B700] py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5 space-y-3">
             <button
               type="button"
               onClick={() => navigateTo('home')}
               aria-label="Rahat Since 1950 — Home"
-              className="inline-flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#213328]"
+              className="inline-flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4161C]"
             >
               <img
                 src="/assets/aistudio/cropped-logo-1-120x62_83b5fdff.png"
@@ -324,19 +324,19 @@ export default function App() {
                 className="h-12 w-auto object-contain"
               />
             </button>
-            <p className="text-xs text-[#635B52] leading-relaxed max-w-sm">
+            <p className="text-xs text-[#5C5349] leading-relaxed max-w-sm">
               {BRAND_CONTACT.headOffice}
             </p>
-            <p className="text-xs text-[#635B52] tabular-nums">
+            <p className="text-xs text-[#5C5349] tabular-nums">
               {BRAND_CONTACT.phones[0]} · {BRAND_CONTACT.email}
             </p>
           </div>
 
           <div className="md:col-span-4 space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#9A6B2F]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#9A5D00]">
               Pages
             </div>
-            <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs font-medium text-[#635B52]">
+            <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs font-medium text-[#5C5349]">
               <button
                 type="button"
                 onClick={() => navigateTo('home')}
@@ -375,7 +375,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsBagOpen(true)}
-                className="text-left text-[#213328] font-semibold hover:underline cursor-pointer"
+                className="text-left text-[#C4161C] font-semibold hover:underline cursor-pointer"
               >
                 Order Bag ({bagCount})
               </button>
@@ -383,10 +383,10 @@ export default function App() {
           </div>
 
           <div className="md:col-span-3 space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#9A6B2F]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#9A5D00]">
               Quick Counters
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-[#635B52]">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-[#5C5349]">
               <button
                 type="button"
                 onClick={() => jumpToCategoryOnMenuPage('cakes')}
@@ -463,7 +463,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-auto z-40 px-4 py-3 rounded-lg bg-[#213328] text-[#FAF9F6] shadow-lg flex items-center justify-between gap-4 text-xs sm:text-sm"
+          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-auto z-40 px-4 py-3 rounded-lg bg-[#C4161C] text-[#FFFFFF] shadow-lg flex items-center justify-between gap-4 text-xs sm:text-sm"
         >
           <span className="truncate">{toastMessage}</span>
           <button
@@ -472,7 +472,7 @@ export default function App() {
               setToastMessage(null);
               setIsBagOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#E8C58E] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#FDE047] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>View Bag ({formatPKR(bagSubtotal)})</span>
