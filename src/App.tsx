@@ -309,10 +309,21 @@ export default function App() {
       {/* Multi-Page Heritage Footer */}
       <footer className="bg-[#FAF9F6] border-t border-[#E7E4DD] py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <div className="md:col-span-5 space-y-2">
-            <div className="font-display text-2xl font-bold text-[#1A1715]">
-              Rahat Since 1950
-            </div>
+          <div className="md:col-span-5 space-y-3">
+            <button
+              type="button"
+              onClick={() => navigateTo('home')}
+              aria-label="Rahat Since 1950 — Home"
+              className="inline-flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#213328]"
+            >
+              <img
+                src="/assets/aistudio/cropped-logo-1-120x62_83b5fdff.png"
+                alt="Rahat Since 1950"
+                width={120}
+                height={62}
+                className="h-12 w-auto object-contain"
+              />
+            </button>
             <p className="text-xs text-[#635B52] leading-relaxed max-w-sm">
               {BRAND_CONTACT.headOffice}
             </p>

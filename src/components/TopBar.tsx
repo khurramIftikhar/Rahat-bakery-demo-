@@ -37,13 +37,20 @@ export function TopBar({
   return (
     <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E7E4DD]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Brand Logo */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#1A1715] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#213328]"
+          aria-label="Rahat Since 1950 — Home"
+          className="inline-flex items-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#213328]"
         >
-          Rahat Since 1950
+          <img
+            src="/assets/aistudio/cropped-logo-1-120x62_83b5fdff.png"
+            alt="Rahat Since 1950"
+            width={120}
+            height={62}
+            className="h-10 sm:h-11 w-auto object-contain"
+          />
         </button>
 
         {/* Zone 2: 5 Concise Single-Line Navigation Links */}
