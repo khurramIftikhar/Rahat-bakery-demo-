@@ -1,0 +1,6 @@
+{
+  "name": "Rahat Since 1950",
+  "description": "Heritage Lahore bakery, patisserie, mithai confectionery, and savoury kitchen online ordering experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
