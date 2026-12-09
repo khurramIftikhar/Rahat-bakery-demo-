@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ShoppingBag } from 'lucide-react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { ShoppingBag, X } from 'lucide-react';
 import {
   BRANCHES,
   BRAND_CONTACT,
@@ -51,6 +52,7 @@ export default function App() {
   const [tasteFilter, setTasteFilter] = useState<TasteProfile>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [showPromoBanner, setShowPromoBanner] = useState(true);
 
   const [orderMode, setOrderMode] = useState<OrderMode>(() =>
     readJsonStorage<OrderMode>(STORAGE_KEYS.mode, 'delivery')
@@ -230,6 +232,13 @@ export default function App() {
     navigateTo('menu');
   };
 
+  const jumpWithTasteOnMenuPage = (taste: TasteProfile) => {
+    setSelectedCategory('all');
+    setTasteFilter(taste);
+    if (showSavedOnly) setShowSavedOnly(false);
+    navigateTo('menu');
+  };
+
   const handleBranchSelection = (branchId: string) => {
     setSelectedBranchId(branchId);
     const chosen = BRANCHES.find((b) => b.id === branchId);
@@ -239,26 +248,70 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1A1715]">
-      <TopBar
-        currentPage={currentPage}
-        onNavigate={navigateTo}
-        bagCount={bagCount}
-        bagSubtotal={bagSubtotal}
-        onOpenBag={() => setIsBagOpen(true)}
-      />
-
-      <main className="flex-1">
-        {currentPage === 'home' && (
-          <HomePage
-            selectedBranchId={selectedBranchId}
-            activeOrder={activeOrder}
-            onNavigate={navigateTo}
-            onJumpToCategory={jumpToCategoryOnMenuPage}
-            onOpenBag={() => setIsBagOpen(true)}
-            onCustomizeItem={(item) => setCustomizingState({ item })}
-          />
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#1A1715]">
+        {showPromoBanner && (
+          <div className="bg-[#C4161C] text-white text-xs py-1.5 px-4 border-b border-[#9E1116]">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2 truncate">
+                <span className="font-semibold text-[#FDE047] whitespace-nowrap">
+                  Free Lahore Delivery Rs. 2,500+
+                </span>
+                <span aria-hidden="true" className="hidden sm:inline opacity-70">·</span>
+                <span className="hidden sm:inline truncate">
+                  Baked fresh daily at St. John Building, Rahat Market Cantt
+                </span>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => navigateTo('menu')}
+                  className="font-semibold text-[#FDE047] hover:underline whitespace-nowrap cursor-pointer"
+                >
+                  Order Now
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowPromoBanner(false)}
+                  aria-label="Dismiss announcement"
+                  className="p-0.5 text-white/80 hover:text-white cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
         )}
+
+        <TopBar
+          currentPage={currentPage}
+          onNavigate={navigateTo}
+          bagCount={bagCount}
+          bagSubtotal={bagSubtotal}
+          onOpenBag={() => setIsBagOpen(true)}
+        />
+
+        <main className="flex-1">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentPage}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {currentPage === 'home' && (
+                <HomePage
+                  selectedBranchId={selectedBranchId}
+                  activeOrder={activeOrder}
+                  onNavigate={navigateTo}
+                  onJumpToCategory={jumpToCategoryOnMenuPage}
+                  onJumpWithTaste={jumpWithTasteOnMenuPage}
+                  onOpenBag={() => setIsBagOpen(true)}
+                  onCustomizeItem={(item) => setCustomizingState({ item })}
+                  onQuickAdd={handleQuickAdd}
+                />
+              )}
 
         {currentPage === 'menu' && (
           <MenuPage
@@ -304,7 +357,9 @@ export default function App() {
             onNavigate={navigateTo}
           />
         )}
-      </main>
+            </motion.div>
+          </AnimatePresence>
+        </main>
 
       {/* Multi-Page Heritage Footer */}
       <footer className="bg-[#FFF8DF] border-t-2 border-[#F5B700] py-12">
@@ -479,6 +534,7 @@ export default function App() {
           </button>
         </div>
       )}
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

@@ -258,10 +258,10 @@ export function MenuSection({
                 </span>
                 {(
                   [
-                    { id: 'all', label: 'All' },
+                    { id: 'all', label: 'All Tastes' },
                     { id: 'signature', label: 'Signatures' },
-                    { id: 'sweet', label: 'Sweet' },
-                    { id: 'savoury', label: 'Savoury' },
+                    { id: 'sweet', label: 'Kuch Meetha' },
+                    { id: 'savoury', label: 'Kuch Namkeen' },
                   ] as const
                 ).map((option) => (
                   <button

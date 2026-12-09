@@ -305,13 +305,106 @@ export function CustomCakesPage({
           {/* Right Live Summary & Direct Order Module */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
             <div className="bg-white border border-[#EFE3C2] rounded-xl overflow-hidden">
-              <div className="aspect-[4/3] w-full bg-[#FFF8DF] overflow-hidden">
-                <img
-                  src="/src/assets/images/items/honey_truffle_cake.jpg"
-                  alt="Custom Celebration Cake Preview"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
+              {/* Live Architectural Cake Tier Visualizer */}
+              <div className="relative w-full py-7 px-6 bg-gradient-to-b from-[#FFF7DB] via-[#FFFDF5] to-[#FFF8DF] border-b border-[#EFE3C2] flex flex-col items-center justify-center">
+                <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#9A5D00] mb-3">
+                  Live Tier Architecture · {tierId.replace('-', ' ').toUpperCase()}
+                </span>
+
+                {(() => {
+                  const tierCount = Number(tierId.charAt(0)) || 2;
+                  const finishPalette =
+                    finishId === 'mirror'
+                      ? { body: '#3B231A', trim: '#F5B700', top: '#5A3628', leaf: '#F5B700' }
+                      : finishId === 'floral'
+                        ? { body: '#FFF5D6', trim: '#C4161C', top: '#FCEAB8', leaf: '#E07A5F' }
+                        : { body: '#FFFFFF', trim: '#C4161C', top: '#FFFDF7', leaf: '#C4161C' };
+
+                  const widths = [112, 152, 196, 240];
+                  const tierHeight = 32;
+                  const baseY = 176;
+
+                  return (
+                    <svg
+                      viewBox="0 0 300 205"
+                      className="w-full max-w-[280px] h-auto"
+                      role="img"
+                      aria-label={`Live preview of ${activeTier.label} with ${activeFinish.label}`}
+                    >
+                      {/* Pedestal Cake Stand */}
+                      <ellipse cx="150" cy="186" rx="126" ry="9" fill="#E8D49E" />
+                      <rect x="132" y="186" width="36" height="10" rx="2" fill="#D4AF37" />
+                      <ellipse cx="150" cy="197" rx="56" ry="5" fill="#C9A227" />
+
+                      {/* Dynamic Stacked Tiers (bottom-up) */}
+                      {Array.from({ length: tierCount }).map((_, idx) => {
+                        const tierFromBottom = idx;
+                        const width = widths[tierCount - 1 - tierFromBottom];
+                        const x = 150 - width / 2;
+                        const y = baseY - (tierFromBottom + 1) * tierHeight;
+
+                        return (
+                          <g key={tierFromBottom}>
+                            <rect
+                              x={x}
+                              y={y}
+                              width={width}
+                              height={tierHeight}
+                              rx="5"
+                              fill={finishPalette.body}
+                              stroke="#D9B65B"
+                              strokeWidth="1.5"
+                            />
+                            {/* Glaze / Cream Top Band */}
+                            <rect
+                              x={x}
+                              y={y}
+                              width={width}
+                              height="8"
+                              rx="3"
+                              fill={finishPalette.top}
+                            />
+                            {/* Decorative Ribbon Trim */}
+                            <rect
+                              x={x}
+                              y={y + tierHeight - 6}
+                              width={width}
+                              height="5"
+                              rx="1"
+                              fill={finishPalette.trim}
+                            />
+                            {/* Accent Dot Pipings */}
+                            <circle cx={x + 12} cy={y + 15} r="2.5" fill={finishPalette.leaf} />
+                            <circle cx={150} cy={y + 15} r="2.5" fill={finishPalette.leaf} />
+                            <circle cx={x + width - 12} cy={y + 15} r="2.5" fill={finishPalette.leaf} />
+                          </g>
+                        );
+                      })}
+
+                      {/* Top Crest Accent */}
+                      {(() => {
+                        const topY = baseY - tierCount * tierHeight;
+                        return (
+                          <g>
+                            <circle cx="150" cy={topY - 9} r="6" fill="#C4161C" />
+                            <circle cx="141" cy={topY - 6} r="4" fill="#F5B700" />
+                            <circle cx="159" cy={topY - 6} r="4" fill="#F5B700" />
+                          </g>
+                        );
+                      })()}
+                    </svg>
+                  );
+                })()}
+
+                {inscription.trim() ? (
+                  <p className="mt-2 px-3 py-1 rounded bg-white border border-[#E8D49E] font-display italic text-sm font-semibold text-[#C4161C] text-center max-w-full truncate">
+                    &ldquo;{inscription.trim()}&rdquo;
+                  </p>
+                ) : (
+                  <p className="mt-2 text-[11px] text-[#5C5349]">
+                    Type an inscription to preview it on the plaque
+                  </p>
+                )}
               </div>
               <div className="p-6 space-y-5">
                 <div>
