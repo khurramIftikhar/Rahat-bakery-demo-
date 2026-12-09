@@ -1,57 +1,78 @@
-import { ShoppingBag } from 'lucide-react';
+import { useState } from 'react';
+import { Menu, ShoppingBag, X } from 'lucide-react';
 import { formatPKR } from '../data/menuData';
 
+export type PageRoute = 'home' | 'menu' | 'cakes' | 'heritage' | 'outlets';
+
 interface TopBarProps {
+  currentPage: PageRoute;
+  onNavigate: (page: PageRoute) => void;
   bagCount: number;
   bagSubtotal: number;
   onOpenBag: () => void;
 }
 
-export function TopBar({ bagCount, bagSubtotal, onOpenBag }: TopBarProps) {
+const NAV_ITEMS: { id: PageRoute; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'menu', label: 'Online Menu' },
+  { id: 'cakes', label: 'Custom Cakes' },
+  { id: 'heritage', label: 'Our Story' },
+  { id: 'outlets', label: 'Outlets' },
+];
+
+export function TopBar({
+  currentPage,
+  onNavigate,
+  bagCount,
+  bagSubtotal,
+  onOpenBag,
+}: TopBarProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNav = (page: PageRoute) => {
+    setMobileMenuOpen(false);
+    onNavigate(page);
+  };
+
   return (
     <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E7E4DD]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
-        <a
-          href="#top"
-          className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#1A1715] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#213328]"
+        <button
+          type="button"
+          onClick={() => handleNav('home')}
+          className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#1A1715] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#213328]"
         >
           Rahat Since 1950
-        </a>
+        </button>
 
-        {/* Zone 2: 4 Concise Single-Line Navigation Links */}
+        {/* Zone 2: 5 Concise Single-Line Navigation Links */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#635B52]"
         >
-          <a
-            href="#menu"
-            className="hover:text-[#1A1715] hover:underline underline-offset-4 decoration-[#9A6B2F] transition-colors whitespace-nowrap shrink-0"
-          >
-            Menu
-          </a>
-          <a
-            href="#signatures"
-            className="hover:text-[#1A1715] hover:underline underline-offset-4 decoration-[#9A6B2F] transition-colors whitespace-nowrap shrink-0"
-          >
-            Signatures
-          </a>
-          <a
-            href="#heritage"
-            className="hover:text-[#1A1715] hover:underline underline-offset-4 decoration-[#9A6B2F] transition-colors whitespace-nowrap shrink-0"
-          >
-            Heritage
-          </a>
-          <a
-            href="#branches"
-            className="hover:text-[#1A1715] hover:underline underline-offset-4 decoration-[#9A6B2F] transition-colors whitespace-nowrap shrink-0"
-          >
-            Branches
-          </a>
+          {NAV_ITEMS.map((nav) => {
+            const active = currentPage === nav.id;
+            return (
+              <button
+                key={nav.id}
+                type="button"
+                onClick={() => handleNav(nav.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
+                  active
+                    ? 'text-[#1A1715] font-semibold border-[#9A6B2F]'
+                    : 'border-transparent hover:text-[#1A1715] hover:border-[#DCD6CA]'
+                }`}
+              >
+                {nav.label}
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center shrink-0">
+        {/* Zone 3: Single Primary Action (+ compact mobile nav drawer trigger) */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenBag}
@@ -63,8 +84,45 @@ export function TopBar({ bagCount, bagSubtotal, onOpenBag }: TopBarProps) {
               {bagCount > 0 ? `${bagCount} · ${formatPKR(bagSubtotal)}` : '0'}
             </span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden w-10 h-10 rounded-lg border border-[#DCD6CA] bg-white text-[#1A1715] flex items-center justify-center cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
+
+      {/* Collapsible Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-[#E7E4DD] bg-[#FAF9F6] px-4 py-3 flex flex-col gap-1"
+        >
+          {NAV_ITEMS.map((nav) => {
+            const active = currentPage === nav.id;
+            return (
+              <button
+                key={nav.id}
+                type="button"
+                onClick={() => handleNav(nav.id)}
+                aria-current={active ? 'page' : undefined}
+                className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#213328] text-[#FAF9F6]'
+                    : 'text-[#1A1715] hover:bg-[#F3F0EA]'
+                }`}
+              >
+                {nav.label}
+              </button>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 }

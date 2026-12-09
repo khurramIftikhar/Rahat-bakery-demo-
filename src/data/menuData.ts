@@ -44,9 +44,12 @@ export interface BranchInfo {
   id: string;
   name: string;
   area: string;
+  region: 'Lahore' | 'Punjab & KPK' | 'International';
   address: string;
   hours: string;
   deliveryEta: string;
+  phone: string;
+  canOrderOnline: boolean;
 }
 
 export interface CategoryMeta {
@@ -56,7 +59,48 @@ export interface CategoryMeta {
   summary: string;
 }
 
+export interface HeritageMilestone {
+  year: string;
+  title: string;
+  summary: string;
+}
+
 export const HERO_IMAGE = '/src/assets/images/hero_rahat_bakery_1796817345559.jpg';
+
+export const BRAND_CONTACT = {
+  headOffice: 'St. John Building (Rahat Market), Aziz Bhatti Road, Lahore Cantt, Pakistan',
+  phones: ['+92 42 36652211', '+92 42 36672727', '+92 300 4383800'],
+  email: 'info@rahatsince1950.com',
+  ceo: 'Imran Idrees Chaudhry',
+  founders: 'Muhammad Idrees Chaudhry & Brothers (Ghulam Nabi, Rehmatullah, Amiruddin & Kamaluddin)',
+};
+
+export const HERITAGE_MILESTONES: HeritageMilestone[] = [
+  {
+    year: '1947',
+    title: 'Journey from Makori to Lahore',
+    summary:
+      'Following partition, the founding family relocated from Makori to Lahore, carrying generations of confectionery craft and disciplined dairy-baking traditions.',
+  },
+  {
+    year: '1950',
+    title: 'First Doors Open at St. John Building',
+    summary:
+      'Muhammad Idrees Chaudhry and his brothers founded Rahat Bakery at St. John Building in Lahore Cantt—a corner that became known forever as Rahat Market.',
+  },
+  {
+    year: '1977',
+    title: 'Official Trademark & Citywide Recognition',
+    summary:
+      'Registered under Pakistan’s Trade Mark Act, Rahat became synonymous with flaky 36-layer chicken puff patties, roasted almond biscuits, and pure khoya mithai.',
+  },
+  {
+    year: 'Today',
+    title: '40+ Outlets Across Pakistan & Global Kitchens',
+    summary:
+      'Under CEO Imran Idrees Chaudhry, Rahat serves over 30,000 guests daily across Punjab, KPK, Canada, the United States, and the United Arab Emirates.',
+  },
+];
 
 export const CATEGORY_LIST: CategoryMeta[] = [
   {
@@ -112,35 +156,102 @@ export const CATEGORY_LIST: CategoryMeta[] = [
 export const BRANCHES: BranchInfo[] = [
   {
     id: 'cantt',
-    name: 'Rahat Market Cantt (Flagship)',
+    name: 'Rahat Market Cantt (Flagship & Head Office)',
     area: 'Lahore Cantt',
-    address: 'St. John Building, Rahat Market, Lahore Cantt',
+    region: 'Lahore',
+    address: 'St. John Building, Rahat Market, Aziz Bhatti Road, Lahore Cantt',
     hours: '07:00 AM – 12:30 AM',
     deliveryEta: '35–45 min',
+    phone: '+92 42 36652211',
+    canOrderOnline: true,
   },
   {
     id: 'gulberg',
     name: 'Gulberg III Boulevard',
     area: 'Gulberg III',
+    region: 'Lahore',
     address: 'Main Boulevard, Block D1, Gulberg III, Lahore',
     hours: '07:30 AM – 01:00 AM',
     deliveryEta: '40–50 min',
+    phone: '+92 42 36672727',
+    canOrderOnline: true,
   },
   {
     id: 'dha',
     name: 'DHA Phase 5 Commercial',
     area: 'DHA Phase 5',
+    region: 'Lahore',
     address: 'Sector K Commercial Market, DHA Phase 5, Lahore',
     hours: '08:00 AM – 01:00 AM',
     deliveryEta: '35–45 min',
+    phone: '+92 300 4383800',
+    canOrderOnline: true,
   },
   {
     id: 'model-town',
     name: 'Model Town Link Road',
     area: 'Model Town',
+    region: 'Lahore',
     address: 'C-Block Market, Link Road, Model Town, Lahore',
     hours: '07:30 AM – 12:30 AM',
     deliveryEta: '40–55 min',
+    phone: '+92 42 35881950',
+    canOrderOnline: true,
+  },
+  {
+    id: 'nespak',
+    name: 'Nespak Society Branch',
+    area: 'Nespak Society',
+    region: 'Lahore',
+    address: 'Block D1, Sutlej Avenue, Nespak Housing Scheme, Lahore',
+    hours: '08:00 AM – 12:30 AM',
+    deliveryEta: '40–55 min',
+    phone: '+92 42 35211950',
+    canOrderOnline: true,
+  },
+  {
+    id: 'islamabad',
+    name: 'Islamabad F-7 Markaz Flagship',
+    area: 'Islamabad',
+    region: 'Punjab & KPK',
+    address: 'Jinnah Super Market, Sector F-7, Islamabad',
+    hours: '08:00 AM – 12:00 AM',
+    deliveryEta: 'In-Store & Regional',
+    phone: '+92 51 2651950',
+    canOrderOnline: false,
+  },
+  {
+    id: 'peshawar',
+    name: 'Peshawar University Road',
+    area: 'Peshawar',
+    region: 'Punjab & KPK',
+    address: 'Tehkal Bala, Main University Road, Peshawar, KPK',
+    hours: '08:00 AM – 12:00 AM',
+    deliveryEta: 'In-Store & Regional',
+    phone: '+92 91 5841950',
+    canOrderOnline: false,
+  },
+  {
+    id: 'toronto',
+    name: 'Toronto / Scarborough Flagship',
+    area: 'Ontario, Canada',
+    region: 'International',
+    address: '69 Lebovic Ave, Scarborough, ON M1L 0H9, Canada',
+    hours: '09:00 AM – 11:00 PM',
+    deliveryEta: 'Canada Local & Pickup',
+    phone: '+1 416 750 1950',
+    canOrderOnline: false,
+  },
+  {
+    id: 'dubai',
+    name: 'Dubai Al Karama Outlet',
+    area: 'Dubai, UAE',
+    region: 'International',
+    address: 'Al Karama Center, Sheikh Khalifa Bin Zayed St, Dubai, UAE',
+    hours: '08:30 AM – 12:00 AM',
+    deliveryEta: 'UAE Local & Pickup',
+    phone: '+971 4 334 1950',
+    canOrderOnline: false,
   },
 ];
 
