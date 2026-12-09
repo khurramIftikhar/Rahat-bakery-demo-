@@ -1,74 +1,74 @@
-🥐 Rahat Since 1950 — Heritage Bakery & Online Storefront
+🥐 Rahat Since 1950
 <div align="center">
 <img src="public/assets/aistudio/cropped-logo-1-120x62_83b5fdff.png" alt="Rahat Since 1950" width="140" />
-<br />
-![Image](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Image](https://img.shields.io/badge/TypeScript-7.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Image](https://img.shields.io/badge/Vite-8.3-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Image](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Image](https://img.shields.io/badge/React-19.0.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Image](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Image](https://img.shields.io/badge/Vite-8.3.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Image](https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Image](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 Seven Decades of Lahore's Finest Bakes, Mithai & Savouries
-A modern multi-page e-commerce web application and online ordering storefront for Rahat Since 1950, featuring an interactive menu across seven bakery counters, a live custom cake configurator, brand heritage chronicle, global outlet locator, and containerized Docker + Nginx deployment.
+A multi-page e-commerce web application and online ordering storefront for Rahat Since 1950, featuring 30 handcrafted menu items across 7 bakery counters, a live tiered celebration cake configurator, an interactive brand chronicle, a 9-branch domestic & international store locator, and Docker + Nginx deployment.
 Features • Demo • Tech Stack • Installation • Project Structure • Docker Deployment
 </div>
 📋 Overview
-Rahat Since 1950 brings the heritage of Lahore Cantt's landmark St. John Building bakery online as a fast, interactive multi-page Single Page Application (SPA). Guests can browse 29 handcrafted bakery items with individual studio photography, customize weights, portions, and gift boxes inline, configure multi-tier celebration cakes with real-time PKR pricing, explore the brand's history since 1947/1950, and locate domestic and international kitchens.
+Rahat Since 1950 brings the heritage of Lahore Cantt's landmark St. John Building bakery to the web as a responsive multi-page Single Page Application (SPA). Customers can browse 30 menu items with individual 4:3 culinary photography, select weights and portions inline, design custom multi-tier cakes with instant PKR pricing, explore the brand's history since 1947, and locate domestic and international outlets.
 🎯 Key Highlights
-Multi-Page Storefront Architecture: Five dedicated pages (Home, Online Menu, Custom Cakes, Our Story, Outlets) with hash-based routing and browser history support
-Interactive Menu Explorer: 29 individual items across 7 counters (Cakes, Biscuits & Rusk, Mithai, Patties & Snacks, Fast Food, Pastries, Gift & Tea Boxes) with standalone photography
-Live Custom Cake Configurator: Design multi-tier wedding, Nikkah, birthday, and corporate cakes with instant weight/tier pricing and chef callback requests
-Persistent Order Bag & Live Tracking: Slide-over cart drawer with delivery/pickup switching, Lahore branch selection, add-ons, saved favourites, and simulated live order progress saved in localStorage
-Containerized Production Build: Multi-stage Dockerfile and docker-compose.yml serving optimized static assets via Nginx on port 3000
+5-Page Hash-Routed Storefront: Dedicated views for Home (#/), Online Menu (#/menu), Custom Cakes (#/cakes), Our Story (#/heritage), and Outlets (#/outlets)
+30 Handcrafted Menu Items: Individual photography across 7 counters (Cakes, Biscuits & Rusk, Mithai, Patties & Snacks, Fast Food, Muffins & Pastries, and Gift & Tea Boxes)
+Live Tiered Cake Configurator: Configure 1-tier (3 LB) to 4-tier (16 LB) cakes with sponge pairings, exterior finishes, ribbon messages, and instant PKR pricing
+Persistent Order Bag & Checkout: Delivery vs. Pickup mode across 5 Lahore kitchens, free delivery above Rs. 2,500, saved favourites, and a 3-stage live order tracker backed by localStorage
+Production Docker + Nginx Setup: Multi-stage Node 22 build serving compressed static assets and immutable image caching on port 3000
 ✨ Features
-For Customers & Online Ordering
-🎂 Interactive Menu & Variant Selection
-Filter by category counter, taste profile (Signature, Sweet, Savoury), saved favourites, or live search
-Sort by Featured, Price (Low to High / High to Low), or Prep Time
-Inline weight/portion pills (e.g., 1 lb, 2 lb, 250g, 500g, 1 kg) and quick-view customization modal with gift messages and add-ons
-🎨 Custom & Tiered Celebration Cakes
-Select occasion (Wedding, Nikkah, Birthday, Corporate)
-Choose 1 to 4 tiers (2.5 lbs up to 12 lbs), sponge & cream pairing, and exterior finish
-Add custom ribbon inscription and event date, then push directly into the Order Bag or request a pastry chef callback
-🛍️ Slide-Over Order Bag & Checkout
-Switch seamlessly between Delivery and Branch Pickup across Lahore flagship kitchens (Lahore Cantt, DHA, Gulberg, Johar Town, Bahria Town)
-Real-time subtotal, delivery fee calculation, one-click upsell pairings, and simulated 3-stage live order tracker (Confirmed → Baking → Dispatched)
-Brand Experience & Store Operations
-📜 Our Heritage Chronicle (#/heritage)
-Founding story of Muhammad Idrees Chaudhry & Brothers from Makori (1947) to Rahat Market, Lahore Cantt (1950) and the 1977 trademark milestone
-Interactive decade timeline and four kitchen craftsmanship pillars
-🌍 Global Outlets & Franchise Portal (#/outlets)
-Interactive regional directory across Lahore, Punjab & KPK, and International (Canada, USA, UAE)
-Filter outlets by search query, switch active online ordering kitchen, and submit franchise partnership applications with instant reference codes
+Online Ordering & Menu Explorer (#/menu)
+🎂 Interactive Filtering & Sorting
+Browse all 7 category counters or filter by taste profile (All, Signature, Sweet, Savoury), saved favourites, and keyword search
+Sort items by Featured, Price: Low to High, Price: High to Low, or Fastest Prep
+Switch weights and portions directly on each card (1 LB, 2 LB, 250g, 500g, 1 KG, etc.) or open the customization modal for add-ons and cake ribbon messages
+🛍️ Slide-Over Order Bag & Live Order Tracking
+Toggle between Delivery (Rs. 180 fee, free on orders Rs. 2,500+) and Branch Pickup
+Select from 5 online-ordering Lahore kitchens (Lahore Cantt, Gulberg III, DHA Phase 5, Model Town, Nespak Society)
+Checkout with Cash on Delivery or Card on Delivery and step through simulated order progress (Order Confirmed → Fresh Baking & Packing → Out for Delivery)
+Custom Celebration Cakes (#/cakes)
+🎨 Wedding & Milestone Cake Atelier
+Choose occasion (Wedding / Walima, Nikkah / Engagement, Milestone Birthday, Corporate Anniversary)
+Configure tiers (1-Tier 3 LB from Rs. 5,400 up to 4-Tier 16 LB at Rs. 31,800), 5 sponge & cream pairings, and 3 exterior finishes
+Enter an event date and ribbon inscription, add the custom cake directly to the Order Bag, or book a pastry chef callback (CAKE-XXXX reference)
+Heritage & Store Locator (#/heritage & #/outlets)
+📜 Interactive Heritage Chronicle (#/heritage)
+Explore milestones from 1947 (Makori to Lahore), 1950 (St. John Building / Rahat Market), 1977 (trademark registration), to Today (40+ global outlets, 30,000+ daily guests)
+Review the 4 kitchen craftsmanship pillars behind Rahat's baked goods and mithai
+🌍 Outlets Directory & Franchise Portal (#/outlets)
+Filter 9 featured branches across Lahore (5), Punjab & KPK (2: Islamabad F-7, Peshawar University Road), and International (2: Toronto/Scarborough, Dubai Al Karama)
+Switch your active Lahore ordering kitchen directly from the store locator or submit a franchise inquiry (FRN-1950-XXX reference)
 🎬 Demo
 Customer Ordering Flow
-Explore Home (#/) → View signature collections, Cantt Family Box highlights, and active branch delivery ETA
-Browse Menu (#/menu) → Filter across 7 counters, choose item weights/variants, and customize add-ons or cake messages
-Design a Custom Cake (#/cakes) → Configure tiers, sponge flavors, and inscriptions with live PKR pricing
-Checkout (Order Bag) → Select delivery or pickup branch, place your order, and track kitchen preparation stages
-Store Locator & Franchise Flow
-Read Heritage (#/heritage) → Step through milestones (1947, 1950, 1977, Today)
-Find an Outlet (#/outlets) → Search domestic and international branches or switch active Lahore kitchen
-Apply for Franchise → Submit territory and contact details to generate a partnership reference (FRN-1950-XXX)
+Home (#/) → Explore signature counters, active kitchen delivery ETA, and quick category links
+Online Menu (#/menu) → Filter 30 items, pick weights/portions, save favourites, and add to bag
+Custom Cakes (#/cakes) → Build a multi-tier celebration cake with real-time PKR calculation
+Order Bag → Confirm delivery or pickup details and track kitchen preparation stages
+Brand & Outlets Flow
+Our Story (#/heritage) → Step through the 1947–Today timeline and founders' chronicle
+Outlets (#/outlets) → Search Lahore, Islamabad, Peshawar, Toronto, and Dubai branches or submit a franchise application
 🛠️ Tech Stack
 Frontend
-React 19 — Functional components and hooks (useState, useEffect, useMemo)
-TypeScript 7 — Strict static typing across data models, routes, and UI state
-Tailwind CSS v4 — Utility-first styling (@tailwindcss/vite) with warm bakery editorial palette
-Lucide React — Crisp UI iconography
-Motion — Smooth interactive transitions
-Google Fonts — Cormorant Garamond (display serif), Plus Jakarta Sans (body), and JetBrains Mono
-Build Tooling & DevOps
-Vite 8.3 — Fast ESM dev server and production bundler with automated static asset copying
-Docker & Docker Compose — Multi-stage Node 22 build + Nginx Alpine static web server
-Nginx — SPA routing (try_files) and 30-day immutable caching for photography assets
+React 19.0.1 — Component architecture with React hooks (useState, useEffect, useMemo)
+TypeScript 7.0.2 — End-to-end static typing across menu data, routes, and cart state
+Tailwind CSS 4.3.3 — Utility-first styling via @tailwindcss/vite
+Lucide React 0.546.0 — Crisp SVG UI icons
+Motion 12.23.24 — UI motion utilities
+Google Fonts — Cormorant Garamond, Plus Jakarta Sans, and JetBrains Mono
+Build & Containerization
+Vite 8.3.0 — Development server and production bundler with custom static asset copy plugin
+Docker & Docker Compose — Multi-stage node:22-alpine build + nginx:alpine static web server
+Nginx — SPA routing (try_files) and 30-day immutable caching for /src/assets/
 📦 Installation
 Prerequisites
 Node.js 20+ and npm (for local development)
-Docker & Docker Compose (optional, for containerized deployment)
+Docker & Docker Compose (for containerized deployment)
 Option 1: Docker Deployment (Recommended)
 Bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/rahat-since-1950.git
+git clone https://github.com/khurramIftikhar/rahat-since-1950.git
 cd rahat-since-1950
 
 # Build and start the container
@@ -76,44 +76,40 @@ docker-compose up -d --build
 
 # Access the application
 open http://localhost:3000
-Option 2: Local Node.js Development
+Option 2: Local Development
 Bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/rahat-since-1950.git
+git clone https://github.com/khurramIftikhar/rahat-since-1950.git
 cd rahat-since-1950
 
 # Install dependencies
 npm install
-
-# Copy environment template (optional)
-cp .env.example .env
 
 # Start Vite development server on port 3000
 npm run dev
 
 # Access the application
 open http://localhost:3000
-Available npm Scripts
+Available Scripts
 Bash
-npm run dev      # Run Vite dev server on http://0.0.0.0:3000
-npm run build    # Bundle production assets into dist/
+npm run dev      # Start Vite dev server at http://0.0.0.0:3000
+npm run build    # Build production bundle to dist/
 npm run preview  # Preview the production build locally
-npm run lint     # Run TypeScript typechecking (tsc --noEmit)
+npm run lint     # Run TypeScript type-check (tsc --noEmit)
 🚀 Usage
-Navigating the Multi-Page Storefront
-The application uses clean hash-based routes that work out-of-the-box in both Vite and Nginx static deployments:
-#/ — Storefront hero, 4-column heritage proof strip, signature category spotlights, and directory cards
-#/menu — Full 29-item menu catalog with filters, sorting, saved favourites, and branch selector
-#/cakes — Multi-tier wedding & celebration cake configurator + ready-to-order daily cakes
-#/heritage — Founding chronicle, decade timeline, and culinary standards
-#/outlets — Domestic & international store locator + franchise inquiry portal
-Persisted Local State
-Customer preferences and bag state remain saved across page switches and browser reloads using localStorage:
-rahat_1950_bag_v1 — Order bag items, selected variants, add-ons, and custom messages
-rahat_1950_favs_v1 — Saved favourite menu items
-rahat_1950_branch_v1 — Active Lahore ordering kitchen
-rahat_1950_mode_v1 — Delivery vs. Pickup mode
-rahat_1950_active_order_v1 — Confirmed order status and tracking stage
+Hash-Based Routes
+#/ — Storefront landing hero, heritage stats, signature counters, and directory cards
+#/menu — Full 30-item catalog with counter filters, search, sorting, and branch switching
+#/cakes — Interactive custom cake builder and daily ready-to-order cakes
+#/heritage — Founding chronicle, interactive decade timeline, and culinary standards
+#/outlets — Domestic & international branch finder and franchise inquiry form
+Browser Persistence (localStorage)
+All user selections persist automatically across page switches and reloads:
+rahat_1950_bag_v1 — Cart items, variants, add-ons, and inscriptions
+rahat_1950_favs_v1 — Saved favourite items
+rahat_1950_branch_v1 — Selected Lahore kitchen ID
+rahat_1950_mode_v1 — delivery or pickup
+rahat_1950_active_order_v1 — Confirmed order details and tracking stage
 📁 Project Structure
 Code
 rahat-since-1950/
@@ -123,54 +119,51 @@ rahat-since-1950/
 │           └── cropped-logo-1-120x62_83b5fdff.png  # Official Rahat Since 1950 logo
 ├── src/
 │   ├── assets/
-│   │   └── images/                 # Standalone hero & individual dish photography
-│   │       └── items/              # Individual cropped 4:3 menu item images
+│   │   └── images/                 # Hero banner & standalone dish photography
+│   │       └── items/              # Individual 4:3 cropped item photos
 │   ├── components/
-│   │   ├── CartDrawer.tsx          # Slide-over order bag, checkout & live tracker
-│   │   ├── DishVisual.tsx          # Individual item photo frame & fallback renderer
-│   │   ├── MenuSection.tsx         # Counter tabs, filters, sorting & product cards
-│   │   ├── ProductModal.tsx        # Variant, add-on & ribbon inscription modal
-│   │   └── TopBar.tsx              # Sticky 3-zone header with logo & route nav
+│   │   ├── CartDrawer.tsx          # Order bag, checkout form & 3-stage tracker
+│   │   ├── DishVisual.tsx          # Product photo card frame with graceful fallback
+│   │   ├── MenuSection.tsx         # Counter tabs, search, sort & inline variant cards
+│   │   ├── ProductModal.tsx        # Quick-view variant, add-on & inscription modal
+│   │   └── TopBar.tsx              # Sticky 3-zone header with logo, nav & bag CTA
 │   ├── data/
-│   │   └── menuData.ts             # 29 menu items, branches, milestones & contacts
+│   │   └── menuData.ts             # 30 menu items, 9 branches, milestones & contacts
 │   ├── pages/
-│   │   ├── CustomCakesPage.tsx     # Wedding/celebration cake configurator
-│   │   ├── HeritagePage.tsx        # Brand story, timeline & 4 culinary pillars
-│   │   ├── HomePage.tsx            # Editorial hero & storefront overview
-│   │   ├── MenuPage.tsx            # Dedicated online ordering page
-│   │   └── OutletsPage.tsx         # Store locator & franchise application form
-│   ├── App.tsx                     # Root SPA router, cart state & footer
-│   ├── index.css                   # Tailwind v4 setup & typography tokens
+│   │   ├── CustomCakesPage.tsx     # Interactive multi-tier cake builder
+│   │   ├── HeritagePage.tsx        # Brand story, timeline & 4 kitchen pillars
+│   │   ├── HomePage.tsx            # Editorial hero & storefront highlights
+│   │   ├── MenuPage.tsx            # Dedicated online menu ordering page
+│   │   └── OutletsPage.tsx         # Branch directory & franchise application form
+│   ├── App.tsx                     # Root SPA router, persisted state & footer
+│   ├── index.css                   # Tailwind CSS v4 import & editorial theme tokens
 │   └── main.tsx                    # React 19 entry point
 ├── .dockerignore                   # Docker build context exclusions
 ├── .env.example                    # Environment variable reference
-├── docker-compose.yml              # Single-service web deployment on port 3000
-├── Dockerfile                      # Multi-stage Node 22 + Nginx Alpine build
-├── index.html                      # HTML shell, Google Fonts & favicon
-├── package.json                    # Dependencies and npm scripts
+├── docker-compose.yml              # Web container service mapped to port 3000
+├── Dockerfile                      # Multi-stage Node 22 + Nginx Alpine image
+├── index.html                      # Entry HTML, Google Fonts & logo favicon
+├── metadata.json                   # Applet metadata
+├── package.json                    # Dependencies and scripts
 ├── tsconfig.json                   # TypeScript configuration
-└── vite.config.ts                  # Vite config + unbundled asset copy plugin
+└── vite.config.ts                  # Vite config & src/assets copy plugin
 🔧 Configuration
-Vite Asset Pipeline
-vite.config.ts serves files from public/ at the root path (/assets/...) and includes a copy-unbundled-src-assets build hook that copies src/assets/ into dist/src/assets/ so root-relative food photography URLs resolve identically in both development and production Docker builds.
+Vite Build & Asset Pipeline
+vite.config.ts serves public/ at root (/assets/...) and includes a copy-unbundled-src-assets Rollup hook that copies src/assets/ into dist/src/assets/ on npm run build so every food photo resolves cleanly in both local dev and Nginx Docker builds.
 Environment Variables
-See .env.example:
-Env
-GEMINI_API_KEY="MY_GEMINI_API_KEY"
-APP_URL="MY_APP_URL"
-(Note: All menu catalog, cake configuration, and order simulation features run client-side without requiring database credentials or external API keys.)
+.env.example lists optional runtime template variables (GEMINI_API_KEY and APP_URL), though all storefront browsing, custom cake pricing, and order simulation features work completely client-side without requiring external API keys or a database.
 🐳 Docker Deployment
 Quick Start
 Bash
 docker-compose up -d --build
 Services
-Web Storefront (Nginx): http://localhost:3000 (container: rahat-since-1950-web, mapped 3000:80)
-Useful Docker Commands
+Web Application (rahat-since-1950-web): http://localhost:3000 (host port 3000 → container Nginx port 80)
+Common Docker Commands
 Bash
 # View container logs
 docker-compose logs -f
 
-# Rebuild after updating source code or assets
+# Rebuild after changes
 docker-compose up -d --build
 
 # Stop and remove containers
@@ -185,31 +178,30 @@ Open a Pull Request
 📝 License
 This project is intended as a web showcase and interactive ordering demo inspired by Rahat Since 1950.
 👨‍💻 Author
-Built for the Rahat Since 1950 web storefront showcase.
-Head Office: St. John Building (Rahat Market), Aziz Bhatti Road, Lahore Cantt, Pakistan
-Official Website Reference: rahatsince1950.com
+Khurram Iftikhar
+GitHub: @khurramIftikhar
 🙏 Acknowledgments
-Rahat Since 1950 — Culinary menu, heritage history, and brand identity
-React & Vite — Frontend runtime and bundling
-Tailwind CSS — Styling system
-Lucide Icons — Interface icons
+Rahat Since 1950 — Menu offerings, brand heritage, and official logo
+React & Vite — Frontend runtime and bundler
+Tailwind CSS — Styling framework
+Lucide Icons — UI icon library
 Docker & Nginx — Containerized hosting
 📞 Support
-For store inquiries, custom cake orders, or franchise questions:
-📧 Email: info@rahatsince1950.com
+For store inquiries, custom cake orders, or franchise details referenced in the storefront:
+📧 Brand Email: info@rahatsince1950.com
 ☎️ Lahore Cantt Head Office: +92 42 36652211 / +92 42 36672727 / +92 300 4383800
 🗺️ Roadmap
 
-Real-time payment gateway & Cash on Delivery verification
+Online payment gateway & live rider GPS tracking
 
-Backend kitchen dispatch & SMS/WhatsApp order alerts
+Backend kitchen dispatch & order status notifications
 
-User accounts and saved delivery addresses across devices
+Customer accounts & saved delivery addresses
 
-Interactive map pins for all 40+ domestic and international outlets
+Interactive map pins across all 40+ domestic and international outlets
 
-Corporate catering & bulk corporate gifting portal
+Corporate catering & bulk gift box portal
 <div align="center">
-Crafted with ❤️ using React, TypeScript, Tailwind CSS, and Docker
+Made with ❤️ using React, TypeScript, Tailwind CSS, and Docker
 ⭐ Star this repository if you find it helpful!
 </div>
